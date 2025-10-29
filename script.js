@@ -7,10 +7,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Function to add a new task
     function addTask() {
-        // Get the trimmed value of the input
+        // Get and trim the input value
         const taskText = taskInput.value.trim();
 
-        // Check if the input is empty
+        // Check if input is empty
         if (taskText === '') {
             alert('Please enter a task.');
             return;
@@ -23,14 +23,15 @@ document.addEventListener('DOMContentLoaded', function () {
         // Create a remove button
         const removeBtn = document.createElement('button');
         removeBtn.textContent = 'Remove';
-        removeBtn.className = 'remove-btn';
+        // ✅ Use classList.add instead of className
+        removeBtn.classList.add('remove-btn');
 
-        // Add functionality to remove the task when button is clicked
+        // Assign onclick event to remove the list item
         removeBtn.onclick = function () {
             taskList.removeChild(li);
         };
 
-        // Append the button to the list item
+        // Append the remove button to the list item
         li.appendChild(removeBtn);
 
         // Append the list item to the task list
@@ -40,16 +41,16 @@ document.addEventListener('DOMContentLoaded', function () {
         taskInput.value = '';
     }
 
-    // Add event listener to the "Add Task" button
+    // Add event listener to the Add Task button
     addButton.addEventListener('click', addTask);
 
-    // Allow adding tasks with the "Enter" key
+    // Add event listener to handle Enter key
     taskInput.addEventListener('keypress', function (event) {
         if (event.key === 'Enter') {
             addTask();
         }
     });
 
-    // Optional: Call addTask once on DOM load (as the instructions mention)
+    // Invoke addTask on DOMContentLoaded as per instructions
     addTask();
 });
